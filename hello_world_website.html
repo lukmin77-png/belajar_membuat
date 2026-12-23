@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello World - Saya Mau Belajar</title>
+    <!-- Memuat Tailwind CSS untuk styling modern dan responsif -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Memuat font Inter dari Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex items-center justify-center p-4 sm:p-6">
+
+    <!-- Kartu Utama -->
+    <main class="w-full max-w-lg bg-white rounded-3xl shadow-xl shadow-slate-200/60 border border-slate-100 p-8 sm:p-12 text-center transition-all duration-300 hover:shadow-2xl hover:shadow-indigo-100/50">
+        
+        <!-- Ikon Dekoratif -->
+        <div class="mx-auto mb-6 w-16 h-16 bg-indigo-50 text-indigo-600 rounded-2xl flex items-center justify-center shadow-inner">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+            </svg>
+        </div>
+
+        <!-- Badge Status -->
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold tracking-wide uppercase mb-4 border border-emerald-100">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            Langkah Pertama
+        </div>
+
+        <!-- Teks Utama -->
+        <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 mb-4 bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">
+            Hello World
+        </h1>
+
+        <!-- Pesan Utama -->
+        <p class="text-lg sm:text-xl text-slate-600 font-medium leading-relaxed mb-8">
+            Saya mau belajar
+        </p>
+
+        <!-- Garis Pemisah Halus -->
+        <div class="w-16 h-1 bg-slate-100 rounded-full mx-auto mb-8"></div>
+
+        <!-- Tombol Interaktif Sederhana -->
+        <button 
+            id="btn-semangat"
+            type="button"
+            class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-indigo-600 text-white font-semibold shadow-lg shadow-indigo-200 hover:bg-indigo-700 active:scale-95 transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-indigo-100"
+        >
+            Mulai Belajar Sekarang 🚀
+        </button>
+
+        <!-- Area Pesan Motivasi (Tersembunyi awalnya) -->
+        <div id="pesan-box" class="hidden mt-6 p-4 rounded-xl bg-indigo-50 text-indigo-800 text-sm font-medium border border-indigo-100 transition-all duration-300">
+            Semangat terus! Setiap ahli pernah menjadi pemula. Selamat menikmati perjalanan belajarmu!
+        </div>
+
+    </main>
+
+    <!-- Script Interaktivitas Sederhana -->
+    <script>
+        try {
+            const btnSemangat = document.getElementById('btn-semangat');
+            const pesanBox = document.getElementById('pesan-box');
+
+            if (btnSemangat && pesanBox) {
+                btnSemangat.addEventListener('click', () => {
+                    // Menampilkan pesan motivasi ketika tombol diklik
+                    pesanBox.classList.remove('hidden');
+                    btnSemangat.textContent = 'Tetap Semangat! ✨';
+                    btnSemangat.classList.replace('bg-indigo-600', 'bg-emerald-600');
+                    btnSemangat.classList.replace('hover:bg-indigo-700', 'hover:bg-emerald-700');
+                    btnSemangat.classList.replace('shadow-indigo-200', 'shadow-emerald-200');
+                });
+            }
+        } catch (error) {
+            console.error('Terjadi kesalahan pada interaksi tombol:', error);
+        }
+    </script>
+
+</body>
+</html>
